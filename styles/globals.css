@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Slab:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --glass-bg: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.08);
+}
+
+html,body,#__next { height: 100%; }
+
+body {
+  @apply bg-[#f2f6f0] text-gray-800 font-body;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* hero card container: perspective for 3D tilt */
+.hero-3d {
+  perspective: 1400px;
+}
+
+/* subtle glass card */
+.glass-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(0,0,0,0.06));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* fine tune for hero overlay text shadow */
+.hero-heading {
+  text-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+/* CTA */
+.btn-cta {
+  transition: transform .18s cubic-bezier(.2,.9,.35,1), box-shadow .18s;
+}
+.btn-cta:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(2,6,23,0.25);
+}
